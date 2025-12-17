@@ -1,0 +1,51 @@
+{% extends 'studenthome.html' %}
+
+{% block 'body'%}
+<h3 align="center"><u>Course Content</u></h3>
+
+<br>
+<input class="form-control" id="myInput" type="text" placeholder="Search"><br>
+<table align="center" border="2" width="50%" height="20%" class="table table-bordered table-striped">
+    <thead>
+     <tr bgcolor="blue">
+
+        <td>Course Code</td>
+        <td>Course Title</td>
+         <td>Uploaded Faculty</td>
+         <td>Course Description</td>
+          <td>Link</td>
+          <td>Img</td>
+     </tr>
+    </thead>
+
+    <tbody id="myTable">
+    {% for content in coursecontent %}
+    <tr align="center" bgcolor="White">
+
+        <td>{{content.course.coursecode}}</td>
+        <td>{{content.course.coursetitle}}</td>
+        <td>{{content.faculty.fullname}}--{{content.faculty.facultyid}}</td>
+        <td>{{content.description}}</td>
+        <td>
+            <a href="{{content.link}}" target="_new">{{content.link}}</a>
+        </td>
+        <td>
+            <img src="{{content.contentimage.url}}" alt="rohtih" width="50%" height="50%">
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<script>
+$(document).ready(function(){
+    $("#myInput").on("keyup", function() {
+        var value = $(this).val().toLowerCase();  // Fixed: toLowerCase()
+        $("#myTable tr").filter(function() {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);  // Fixed: toLowerCase()
+        });
+    });
+});
+</script>
+
+{% endblock %}

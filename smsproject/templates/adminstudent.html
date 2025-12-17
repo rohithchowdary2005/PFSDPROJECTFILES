@@ -1,0 +1,26 @@
+{% extends 'adminhome.html' %}
+
+{% block 'body'%}
+
+<p>I am in Admin student page</p>
+
+<center>
+<button class="button">
+    <a href="{% url 'addstudent'%}" style="color:white">Add Student</a>
+</button>
+
+    <button class="button">
+    <a href="{% url 'viewstudents' %}" style="color:white">View All Students</a>
+</button>
+
+    <button class="button">
+    <a href="{% url 'updatestudent' %}" style="color:white">Update Student</a>
+</button>
+
+    <button class="button">
+    <a href="{% url 'deletestudent'%}" style="color:white">Delete Student</a>
+</button>
+
+</center>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+07/09/2023
+
+
+https://www.djangoproject.com/
+
+==> Users Creation, Groups Creation, Assigning permission in django admin console
+==> Admin Login with Login Failed Message
+
+Session Management
+
+HTTP Protocol (Hypertext Transfer Protocol)
+
+It is a stateless protocol that means It doesnot maintain any state or memory.
+
+The current request will not have information of previous request.
+
+Client ===> HTTP Request ==> Server
+Server ==> HTTP Response ==> Client
+
+
+https://newerp.kluniversity.in/index.php (Clietn Request - URL) using browser
+
+Session ==> Conversion b/w client & server, it contains multiple requests and
+mulitple responses.
+
+First Session = Logout - Login (2 mins)
+
+Second Session = Logout - Login (3 mins)
+
+User Log Sessions / History
+
+In order to track the user, we need to maintan session
+
+
+Session Management Techniques
+
+1. session
+
+session is conversation b/w client and server
+
+**how to create session
+
+request.session["name"] = "surya"
+
+where name is my session variable
+
+***how to retrieve session
+
+name = request.session["name"]
+print(name)
+
+when particular session variable is not there then that value will be "None"
+
+Note: Generally, session variables will be created during check login and will
+access those variables after login until logout. Once you click on logout then
+all session variables will be deleted then you will get "session expired" message.
+
+Note: Using session, we can track the user history
+
+2. cookies
+
+key values pair will be stored in browser 
+
+3. URL Rewriting - Passing parameters to the URL
+
+/coursedeletion/1
+/facultydeletion/4654
+/studentdeletion/2200030123
+
+where 1 is parameter value & coursedeletion is URI not URL name
+
+{% url 'name' %} ==> where name is called url name (3rd arg in path method)
+
+4. Hidden Form Fields - hide the field
+
+<input type="text" name="uname"> 
+
+<input type="hidden" name="uname"> 
+
+
+==> when you want to filter objects based on one field (no need to use QuerySet - Q) but
+when you want to filter objects based on more than one field using & / | condition then
+QuerySet(Q)
+
+Admin Session Variables
+
+- auname
+
+Student Session Variables
+
+- sid (student Id) : unique
+
+==> I have applied session variable in all pages of admin
+
+==> I have added error message also while adding the records
+
+
+You are accessing model from adminapp in views.py of studentapp
+
+==> Student Login --> Studnet Home  (studentapp)
+  
+==> Faculty Login ---> Faculty Home  (facultyapp)
+
+==> Faculty Courses (My Courses)
+
+==> Admin Change Password
+
+Let's read old pwd & new pwd
+
+condition : old pwd with admin username must be matched then password will be updated
+with new password based on admin username otherwise old pwd is wrong
+
+==> Faculty Change Pwd
+
+==> Student Change Pwd
+
+==> View Faculty Mapping Courses
+
+Pending Tasks
+
+1. Student will view Courses based dept,year,sem,academic year
+
+sid, based on student id (courses)
+
+
+2. Faculty will add content
+3. Student will view content
+4. update operation (student/faculty/course)

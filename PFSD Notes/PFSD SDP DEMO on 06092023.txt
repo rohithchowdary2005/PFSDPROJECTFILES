@@ -1,0 +1,98 @@
+06/09/2023
+
+
+{{ }} template variable
+{%  %} template tag -> static , block, load, extends, csrf_token
+
+if request.method="POST":
+   name =  request.POST["uname"]
+if reequest.method="GET":
+   name = request.GET["uname"]
+
+
+==>  Navigation bar with CRUD Operations in admin page 
+
+Student (Add, View, Update, Delete)
+Faculty (Add, View, Update, Delete)
+Course (Add, View, Update, Delete)
+
+==> How to display count
+
+Course.objects.all()
+
+==> How to modify model (we added program field in Course Model)
+
+Note: Every time, when you do modifications in models.py, you MUST execute makemigrations &
+migrate commands
+
+==> Create a Course form using HTML , adding course into database
+
+whenever there are unique field values in the table, you MUST handle the exceptions using
+try except block
+
+except is called as catch block
+
+==> Delete Course, we have to delete course based on primary key (id)
+
+/coursedeletion/1
+
+where 1 is id of type int
+
+Course.objects.filter(id=cid), I am filtering course object based on id
+
+=> ModelForm
+
+We can create form automatically based on model.
+
+in the form tag, provide only method no need of action attribute
+
+form.is_valid() method will validate the data. It will return true if data is correct otherwise false.
+
+==> Add Faculty by using ModelForm
+
+==> Delete Faculty based on id
+
+==> Add Student by using ModelForm
+
+first way
+{{form}}
+
+second way
+{{form.as_p}}   as_p (form with fields will be displayed in paragraph format)
+
+third way
+
+   {% for field in form  %}
+
+{{field.label}}  {{field}}
+
+        {% endfor %}
+
+
+==> Delete Student 
+
+Generally, deletion can be done based on any unique (unique + null)
+
+primary = unique + not null
+
+==> Navigation bar with botostrap
+
+==> Faculty Course Mapping
+
+mappingid
+faculty
+course
+
+Foreign Key
+
+Note: on_delete=models.CASCADE [when you delete record in main / parent table, records in child tables MUST be deleted]
+
+
+Tasks to be completed
+
+Faculty Course Mapping (modelform)
+admin change pwd [session management]
+faculty login [view profile, view courses, upload content]
+student login  [view profile, course registration, view content]
+update operation also
+deployment of SDPproject

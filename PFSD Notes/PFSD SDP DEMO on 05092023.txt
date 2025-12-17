@@ -1,0 +1,220 @@
+05/09/2023
+
+PFSD SDP Demonstration by J. Surya Kiran
+
+==> Web Framework & Web Application Introduction
+==> Django Web Framework & Advantages
+==> Virtual Environment
+==> Django Project (SMSPROJECT)
+==> Django Apps (adminapp,studentapp,facultyapp)
+==> urls.py & views.py  path method (3 arguments)
+==> templates (HTML files)
+==> HttpResponse & render
+==> Template Inheritance
+==> including app urls.py in project urls.py
+==> Models (ORM Framework) -  4 models (Admin, Course, Faculty, Student)
+==> GIT LAB account, project creation, issues & milestone (sprint)
+
+Please be ready with PostgreSQL database.
+
+
+cd smsproject
+
+Databases
+
+SQLite3 (local database)
+
+local server : localhost (host name)
+
+
+Database : PostgreSQL
+
+
+pip install psycopg2
+
+
+DATABASES = {
+   'default': {
+       'ENGINE': 'django.db.backends.postgresql',
+       'NAME': '',
+       'USER': '',
+       'PASSWORD': '',
+       'HOST': '',
+       'PORT': '',
+   }
+}
+
+
+postgres :  by default database
+
+
+database : smsproject
+user : postgres
+
+makemigrations & migrate
+
+makemigrations [it will be create new file for every migration in a folder
+called as migrations]
+
+migrate [the changes will be applied to the database : smsproject]
+
+4 tables [admin, course, student and faculty]
+
+10 default tables [users, sessions, authenication ...]
+
+you can do customization by using existing tables.
+
+4 tables
+
+admin_table
+course_table
+faculty_table
+student_table
+
+
+python manage.py makemigrations
+
+python manage.py migrate
+
+
+
+Django Administration 
+
+whatever the table that are being created in the database, can be viewed
+in the browser (CRUD Operations)
+
+
+python manage.py createsuperuser
+
+http://127.0.0.1:4654/admin/
+
+path('admin/', admin.site.urls)
+
+(first arg,second arg) ==> choices
+
+second arg - this will be displayed in the form
+first arg - this value will be saved
+
+python manage.py makemigrations <projectname/appname>
+
+python manage.py makemigrations smsproject
+
+==> database details in settings.py
+==> we created new database called smsproject in postgresql (pgadmin)
+==> makemigrations & migrate
+==> choices (drop down)
+==> django admin console (super user)
+
+
+admin login contains 2 fields
+
+uname - surya
+pwd - surya
+
+form contains 2 attributes
+
+method - post/get
+
+get -> form data will be displayed directly in the address bar after submission
+
+security lapse
+
+post -> form data will be hided in the address bar after submission
+
+CSRF TOKEN
+
+ {% csrf_token %}
+
+by default method is get.
+
+
+action - to which URL, the current page to be redirected
+
+Q (Querying) - Fetching the objects from table
+
+filter
+
+username & password
+
+select * from username='admin' and password='admin'  [one record]
+
+
+flag is not None where there is a record
+flag is None when there are not records
+
+
+==> FORM ? (method & action)
+==> How to fetch form data
+==> How to filter the objects
+==> Admin Login
+
+static folder contains
+
+- css
+- images
+- js
+
+
+
+
+STATICFILES_DIRS = [
+     os.path.join(BASE_DIR, STATIC_URL),
+]
+
+
+BASE_DIR  ==> SDPPROJECT/smsproject
+STATIC_URL = 'static/'
+
+
+D:\2023-24 ODD SEM\SKILLWEEK\SDPPROJECT\smsproject\static
+
+HARD RELOAD ==> CTRL+F5 (Function Key 5)
+
+==> filter
+==> Courses.objects.all() #all objects
+
+select * from course_table
+
+
+Faculty.objects.all() 
+
+Dicitonary
+
+key value pair
+
+{"key":value}
+
+render function contains 3 arguments
+
+- request
+- template (HTML File)
+- context (data that is going to be passed)
+
+
+{% for course in coursesdata  %}
+
+
+{% endfor %}
+
+size of the courses = 2 
+
+1st course - 22SDP2002
+2nd course - 22SDP1001
+
+for loop will be iterated 2 times
+
+{{ var name }}  ==> template variable (in order to display a variable value in html page)
+
+
+
+==> Database connection (PostgreSQL)
+==> setting.py (database configuration)
+==> makemigrations & migrate
+==> django admin console
+==> create super user
+==> filter (select * from admin where username='admin' and password='admin')
+==> objects.all()  (select * from course_table) etc...
+==> admin login (form with method & action)
+==> post / get / {% CSRF TOKEN %} a csrfmiddleware token (server side token)
+==>static folder with css, images and js
+==> view students, view faculty and view courses

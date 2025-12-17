@@ -1,0 +1,380 @@
+04/09/2023
+
+PFSD SDP Demonstration by J. Surya Kiran
+
+Web Framework ?
+
+-- It is used to develop Web Applications which includes web resources, web services, APIs
+
+Python Web Framework (2)
+
+- Flask
+- Django (SDP - Skill Development Project)
+
+Web Application ?
+
+3 modules
+
+==> Front End (presentation logic) ==> to develop user interface
+
+HTML, CSS with Bootstrap and JavaScript
+
+HTML - Static web pages [to display data] images, forms, anchors (links)
+CSS - to style the data [Bootstrap] - to responsive web application
+JS (javascript) - to validate data
+
+
+Note: React JS / Angular JS
+
+==> Middleware (business logic)
+
+Server side programmin (Django)
+
+==> Backend (database - persistence logic)
+
+PostgreSQL / MySQL / MongoDB
+
+
+3-tier architecture
+
+Client (FRONT END)
+Server (MIDDLEWARE)
+Database (BACKEND)
+
+Client ==> Request ==> Server
+
+URL : https://newerp.kluniversity.in/index.php
+
+Server ==> Response ==> Client
+
+
+==> Django Framework
+
+
+- Python web framework used to develop web applications with rapid development feature
+
+
+Advantages of Django:
+
+1. Secure
+2. Scalable
+3. Rapid Development Feature (less time)
+4. Predefined Libraries
+5. Vast Community  (Django Community)
+6. We can develop web applications for different domains (hospital, banking, finance)
+
+==> Softwares
+
+Python 3.10 or above
+PyCharam IDE (Community Edition)
+PostgreSQL (Database)
+
+https://projects.kluniversity.in/
+
+
+Project : Student Academic Course Management System
+
+==> Roles
+
+Admin
+- Login
+- Add/View/Update/Delete Students [with password]
+- Add/View/Update/Delete Faculty
+- Add/View/Update/Delete Course
+- Faculty & Course Mapping
+Student
+- Login
+- Change Password
+- Student Profile
+- Course Registration
+- View Course Content
+- View Attendance
+Faculty
+- Login
+- Change Password
+- Faculty Profile
+- View Courses (My Courses)
+- Taking Attendace 
+- Upload Course Content
+
+Authentication Module
+Faculty CRUD
+Student CRUD
+Course CRUD
+Attendance 
+Course Content 
+
+Path :   \SKILLWEEK\SDPPROJECT
+
+Virtualenv (Virtual Environment)  - venv
+
+SKILLWEEK >> SDPPROJECT
+
+-- SMSPROJECT
+-- BFSPROJECT
+-- RMSPROJECT
+
+
+Virtual Environment (ISOLATED)
+
+-- whatever the packages that are going to be installed in SMSPROJECT will be applicable to the same project only 
+
+
+==> Django Framework & its advantages
+==> Virtual Environment
+
+
+pip install django
+
+Create Django Project
+
+django-admin startproject smsproject
+
+For every project - only one settings.py will be there [Project Configuration, Predefined APPs/Libraries, Database Configuration details]
+
+manage.py => It is used to run the server and used to manage database operations (migrations)
+
+data from project to the database
+
+
+To run django project [running the server]
+
+python manage.py runserver
+
+http://127.0.0.1:8000/
+
+8000 (Port Number)
+
+python manage.py runserver 4654
+
+http://127.0.0.1:4654/
+
+CTRL + C to stop the server
+
+SKILLWEEK\SDPPROJECT\smsproject
+
+PROJECT : SMSPROJECT
+
+APP (Module)
+
+adminapp
+studentapp
+facultyapp
+
+
+django-admin startapp adminapp
+django-admin startapp studentapp
+django-admin startapp facultyapp
+
+Django Project / Django App
+
+urls.py [Routing]
+
+path - 3 arguments
+
+i) URI (Universal Resource Identifier)
+
+http://127.0.0.1:4654/ [ / ]
+http://127.0.0.1:4654/demo [demo]
+http://127.0.0.1:4654/surya [surya]
+http://127.0.0.1:4654/klu [klu]
+http://127.0.0.1:4654/home [home]
+
+ii) views.method name
+
+http://127.0.0.1:4654/demo  ==> demofunction (views.py)
+
+iii) URL Name
+
+name="demo"
+
+views.py [Functions with Server Code]
+
+wsgi.py
+
+Web Server Gate Way Interface (WSGI) ?
+
+Interface b/w web server (django server - inbuilt) and web application. 
+
+Single Request at a time
+Multiple Requests at a time
+
+
+Request ===> Process Request ===> Response
+
+WSGI (synchronous)synchronous communication
+ASGI (Asynchronous) asynchronous communcation
+
+Note: Based on project requirements, you can use choose either synchronous or asynchronous
+
+
+HttpResponse - to display the text on the browser
+
+URI,views method and url name
+
+http://127.0.0.1:4654/
+http://127.0.0.1:4654/demo
+http://127.0.0.1:4654/demo1
+
+
+Break upto 3:40PM 
+
+http://127.0.0.1:4654/home ==> to render index.html
+
+template : HTML files
+
+folder :  templates
+
+templates ==> smsproject [main smsproject]
+
+sub - smsproject/templates
+
+adminapp/templates
+adminapp/templates
+adminapp/templates
+
+Navigation
+
+{% url 'home'  %}
+
+where home is URL Name [3rd Argument in path method]
+
+Note: First argument (URI) & Third argument (URL Name) can be different (names)
+
+Template Inheritance ?
+
+
+You can inherit the code from one HTML file to other file
+
+{% block 'body' %}  # start block
+ 
+<p>I am in Contact Page</p>
+
+{% endblock %}  #end block
+
+Note: First, It will check in project urls.py then app urls.py
+
+main navigation bar ==> Home About Login Contact
+admin navigation bar ==> Home Change Password Student Faculty Course Logout
+
+render() - It is used to render HTML files (templates)
+
+
+Note: All the URIs must be different
+
+
+==> Web Framework & Web Application Introduction
+==> Django Web Framework & Advantages
+==> Virtual Environment
+==> Django Project (SMSPROJECT)
+==> Django Apps (adminapp,studentapp,facultyapp)
+==> urls.py & views.py  path method (3 arguments)
+==> templates (HTML files)
+==> HttpResponse & render
+==> Template Inheritance
+==> including app urls.py in project urls.py
+==> Models (ORM Framework) -  4 models
+==> GIT LAB account, project creation, issues & milestone
+
+Tomorrow's class agenda
+
+==>we will create all tables automatically in postgresql
+==>student, faculty & course module [CRUD Operations]
+
+Software: PostgreSQL (database)
+
+
+
+
+Database:
+
+models.py
+
+ORM (Object Relational Mapping)
+
+Mapping of RDBSM with OOPS Concepts
+
+Table ==> Class
+Record/Tuple ==> Object
+Column/Field  ==> Attribute/Property
+
+Every CRUD Operation will be performed through object
+
+CRUD Operations
+
+C means Create (inserting records/objects)
+R means Retreive (Displaying records/objects)
+U means Update (Updating records/objects)
+D means Delete (Deleting records/objects)
+
+
+Note: Model respresents a class with set of properties/attributes
+and methods, these models can be created either in project or in app
+
+adminapp
+
+==> models.py
+
+In Python, boolean values are True / False
+
+primary key = unique + not null 
+
+not null means compulsory field
+unique means different values (you can't give same values)
+
+AutoField ==> auto increment (1 2 3 4 .... ) by default
+
+blank=True (null)
+blank=False (not null)
+
+unique=True (unique field)
+unique=False (not unique field)
+
+Meta means the data which describes other data
+
+db_table --> mention table
+
+If you dnt mention table name then the class name will be as table name.
+
+Char Field means String
+
+Admin -> id, username and password
+
+Course -> id, code,title, academicyear,department,semester,year
+
+Student
+
+Faculty
+
+Note: you need to be ready with PostgreSQL for tomorrow's class
+
+So that we can create a new database "smsproject"
+
+
+These 4 models (4 tables) will be created automatically in database
+called as smsproject
+
+
+Note: Using ORM Framework,we no need create tables manually. Tables
+will be created automatically based on models
+
+Admin (admin_table)
+Course (course_table)
+Faculty (faculty_table)
+Student (student_table)
+
+GIT LAB:
+
+https://projects.kluniversity.in/
+
+6 projects per account (limit)
+
+public / private
+
+every SDP student TEAM must create this project with private only
+
+
+Milestone (sprint) , each milestone consists of issues (tasks to be done)
+
+
+

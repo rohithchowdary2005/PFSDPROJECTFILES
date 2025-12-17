@@ -1,0 +1,50 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+
+        <link type="text/css" rel="stylesheet" href="{% static 'css/adminstyle.css' %}">
+    <link type="text/css" rel="stylesheet" href="{% static 'css/studentstyle.css' %}">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+   <h2 align="center" >Student acedemeic management system </h2>
+
+   <br>
+
+  <div style="background-color:lightgrey;padding:20px;font-size:15pt">
+  <a href="{% url 'studenthome' %}">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="{% url 'studentchangepwd' %}">Change Password</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="{% url 'studentcourses'%}">View Courses</a>&nbsp;&nbsp;&nbsp;&nbsp;
+      <a href="{% url 'scoursecontent' %}">View Course Content</a>&nbsp;&nbsp;&nbsp;&nbsp;
+   <a href="{% url 'studentlogin' %}">Log Out</a>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</div>
+   <h3 align="right" style="color:green"><i>Welcome {{sid}}</i></h3>
+
+<br><br>
+
+{% block 'body' %}
+<center>
+    <div class="card" style="width: 50%; background-color: #f9f9f9; padding: 20px; border-radius: 10px;">
+        <h3>Student Details</h3>
+        <p><strong>Student ID:</strong> {{ student.studentid }}</p>
+        <p><strong>Full Name:</strong> {{ student.fullname }}</p>
+        <p><strong>Gender:</strong> {{ student.gender }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>Program:</strong> {{ student.program }}</p>
+        <p><strong>Semester:</strong> {{ student.semester }}</p>
+        <p><strong>Year:</strong> {{ student.year }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Contact:</strong> {{ student.contact }}</p>
+    </div>
+</center>
+{% endblock %}
+
+
+</body>
+</html>

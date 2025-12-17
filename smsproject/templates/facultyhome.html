@@ -1,0 +1,34 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+
+        <link type="text/css" rel="stylesheet" href="{% static 'css/adminstyle.css' %}">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+   <h2 align="center" >Student acedemeic management system </h2>
+
+   <br>
+
+<div style="background-color:lightgrey;padding:20px;font-size:15pt">
+  <a href="{% url 'facultyhome' %}">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="{% url 'facultychangepwd'%}">Change Password</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="{% url 'myfcourses'%}">My Courses</a>&nbsp;&nbsp;&nbsp;&nbsp;
+       <a href="#">Course Content</a>&nbsp;&nbsp;&nbsp;&nbsp;
+   <a href="{% url 'facultylogin' %}">Log Out</a>&nbsp;&nbsp;&nbsp;&nbsp;
+</div>
+   <h3 align="right" style="color:green"><i>Welcome {{fid}}</i></h3>
+
+<br><br>
+
+{% block 'body'%}
+  <p>I am in Faculty Home Page</p>
+{% endblock %}
+
+</body>
+</html>
